@@ -67,16 +67,16 @@ flag MacOSXUseRetina
 flag X
   description:
     Linux and FreeBSD only. Builds the X11 backend, which needs the X11
-    development headers. Can be combined with Wayland, and GLFW then picks a
-    backend at runtime.
+    development headers. Combined with Wayland, GLFW picks a backend at
+    runtime.
   default: True
 
 flag Wayland
   description:
     Linux and FreeBSD only. Builds the Wayland backend, which needs the
-    wayland-client and xkbcommon development headers. Can be combined with X,
-    and GLFW then picks a backend at runtime, preferring Wayland in Wayland
-    sessions. Use -f-wayland to build without it.
+    wayland-client and xkbcommon development headers. Combined with X, GLFW
+    picks a backend at runtime and prefers Wayland in Wayland sessions. Use
+    -f-wayland to build without it.
   default: True
 
 flag OSMesa
