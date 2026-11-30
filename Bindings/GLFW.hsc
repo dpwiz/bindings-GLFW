@@ -21,7 +21,7 @@
     #define GLFW_EXPOSE_NATIVE_COCOA
     #define GLFW_EXPOSE_NATIVE_NSGL
 
-  #elif defined(__linux__)
+  #elif defined(__linux__) || defined(__FreeBSD__)
 
     #define GLFW_EXPOSE_NATIVE_EGL
 
