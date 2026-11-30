@@ -76,7 +76,9 @@ flag Wayland
 
 flag OSMesa
   description:
-    Linux only. Determines whether or not to use the Mesa 3D rendering context.
+    Linux only. Determines whether to expose the OSMesa native access functions
+    when ExposeNative is set. OSMesa contexts are available at runtime
+    regardless, through the GLFW_OSMESA_CONTEXT_API context creation API.
   default: False
 
 flag ExposeNative
@@ -159,16 +161,9 @@ library
           glfw/src/wl_monitor.c
           glfw/src/wl_window.c
       if flag(OSMesa)
-        cc-options: -DBINDINGS_GLFW_USE_OSMESA -D_GLFW_OSMESA
+        cc-options: -DBINDINGS_GLFW_USE_OSMESA
 
       extra-libraries:
-        GL
-        X11
-        Xi
-        Xrandr
-        Xxf86vm
-        Xcursor
-        Xinerama
         pthread
 
     if os(darwin)
